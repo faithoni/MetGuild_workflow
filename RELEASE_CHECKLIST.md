@@ -1,12 +1,23 @@
-# Release checklist
+# MetGuild v0.1.1 release checklist
 
-Version: [0.1.0](VERSION). Publication: tag `v0.1.0`, title **MetGuild v0.1.0**
+Version: 0.1.1
+Release tag: v0.1.1
 
-Prior checks covered Python stages for both examples, network/database consistency, and programmatic map filtering. Fresh-Conda Bash runs and complete real-browser checks remain unverified; the new invocation-relative path behavior has not been tested end to end.
+## Completed validation — 7 December 2026
 
-- [ ] Run both [README examples](README.md#quick-start) in a fresh Conda environment; also check a run without taxonomy and invocation from another directory.
-- [ ] Verify successful completion, network/provenance outputs, and HTML filters, details, previews, and result links.
-- [ ] Record tested commit, environment, logs, and any outstanding checks.
-- [ ] Confirm version consistency and publish the tag/release at the intended commit.
+- [x] MetGuild version updated to 0.1.1.
+- [x] Symbolic-link provenance correction merged into main.
+- [x] Complete binary-matrix workflow with taxonomy: exit code 0.
+- [x] Binary-matrix SQLite provenance preserves readable filenames.
+- [x] Binary-matrix HTML contains readable filenames.
+- [x] Complete proportional-matrix workflow with taxonomy: exit code 0.
+- [x] Proportional-matrix SQLite provenance preserves readable filenames.
+- [x] Proportional-matrix HTML contains readable filenames.
 
+## Remaining checks
 
+- [ ] Complete interactive HTML browser verification.
+- [ ] Fresh-environment validation, if required.
+- [ ] Publish GitHub release v0.1.1.
+- [ ] Update and validate the Bioconda recipe.
+- [ ] Update the Galaxy wrapper dependency and rerun Planemo tests.
