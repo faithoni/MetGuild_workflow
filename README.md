@@ -1,6 +1,6 @@
 # MetGuild Workflow
 
-**Version: `0.1.0`** — stable release source. The canonical version is in [VERSION](VERSION). See the [release notes](Releases.md) for changes and the [release checklist](RELEASE_CHECKLIST.md) for the recorded validation status.
+**Version: `0.1.1`** — patch release source. The canonical version is in [VERSION](VERSION). See the [release notes](Releases.md) for changes and the [release checklist](RELEASE_CHECKLIST.md) for the recorded validation status.
 
 A reproducible downstream workflow for defining metabolic potential guilds from functionally annotated, genome-centric metagenomic data.
 

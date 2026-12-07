@@ -1173,7 +1173,9 @@ def scan_artifacts(args: argparse.Namespace, run_dir: Path, db_path: Path, sql_p
 
     def add_external(path_text: str, role: str) -> None:
         nonlocal next_id
-        path = Path(path_text).resolve()
+        # Preserve readable symlink aliases in provenance (e.g. Galaxy dataset names).
+        # resolve() would instead expose Galaxy's internal dataset UUID path.
+        path = Path(path_text).absolute()
         if not path.is_file():
             return
         artifacts.append(Artifact(
@@ -1335,11 +1337,12 @@ def create_provenance_schema(con: sqlite3.Connection) -> None:
 
 def populate_provenance(con: sqlite3.Connection, args: argparse.Namespace, artifacts: list[Artifact], run_dir: Path) -> None:
     run_name = f"{Path(args.working_input).stem}_{args.started_at.replace(':','').replace('-','')}"
+    # Record the caller-visible names without dereferencing any input symlinks.
     con.execute(
         "INSERT INTO workflow_runs VALUES (1,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (
-            run_name, Path(args.working_input).stem, str(Path(args.original_input).resolve()),
-            str(Path(args.original_taxonomy).resolve()) if args.original_taxonomy else None,
+            run_name, Path(args.working_input).stem, str(Path(args.original_input).absolute()),
+            str(Path(args.original_taxonomy).absolute()) if args.original_taxonomy else None,
             str(run_dir), args.max_k, args.matrix_type, args.statistical_test,
             args.candidate_source, args.distance, args.started_at, args.completed_at, "completed",
         ),

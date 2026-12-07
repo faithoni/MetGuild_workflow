@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.1.1 — Symbolic-link provenance fix
+
+- Preserve user-readable matrix and taxonomy filenames in the
+  SQLite provenance database and HTML workflow report.
+- Fix Galaxy compatibility when inputs are provided through symbolic links.
+- Keep clustering, statistical analysis, and network construction unchanged.
+
+
 ## 0.1.0 — stable release
 Prepared 2026-11-19.
 
